@@ -1,0 +1,30 @@
+            How to Run
+Prerequisites
+Java JDK 25 LTS installed and JAVA_HOME set
+
+Node.js + npm installed
+
+PostgreSQL running, database musicflow created, password set in application.properties
+
+1. Start PostgreSQL
+Ensure the PostgreSQL service is running on port 5432 and the musicflow database exists.
+
+2. Start Backend
+powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+# Runs on http://localhost:8080
+Wait for Tomcat started on port(s): 8080 and HikariPool - Start completed.
+
+3. Start Frontend
+powershell
+cd frontend
+npm install
+npm run dev
+# Runs on http://localhost:5173
+
+
+
+cd backend
+.\mvnw.cmd test-compile
+java -cp "target/test-classes;target/classes" com.musicflow.DsaSanityTest
